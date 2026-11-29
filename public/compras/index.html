@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minhas compras de R$ 3.000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre e claro, um pedido de compras para o pai aprovar
+   IDEA: a vitrine/carrinho de loja, com cartões de produto e o total no topo
+   PICTURE: barra de orçamento dividida (raquete, Centauro, Dafiti) e as fotos reais
+   COLOUR and TYPE: azul-quadra #0b3d91 dominante, branco, verde-bola #c6f432 de destaque; Red Hat
+   LAYOUT: total em cima, barra, depois uma grade de produtos por loja */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fb,#071433);--card:light-dark(#fff,#0e1f4a);--ink:light-dark(#0b1a3a,#eef2ff);--mut:light-dark(#5a6684,#a9b4d6);--blue:#0b3d91;--ball:#c6f432;--line:light-dark(#e2e7f2,#1d3066)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Red Hat Display",system-ui,sans-serif;margin:0}
+.hero{background:var(--blue);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) 32px}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.05;text-wrap:balance}
+.hero p{margin:8px 0 0;color:#cfdcff}
+.big{font-size:clamp(40px,10vw,72px);line-height:1;margin-top:20px;color:var(--ball);white-space:nowrap}
+.sub{color:#cfdcff;font-size:15px}
+.bar{display:flex;height:22px;border-radius:11px;overflow:hidden;margin-top:20px;background:#ffffff22}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.band{padding:28px max(5vw,16px);max-width:1240px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.head h2{font-size:26px}.head b{font-size:20px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#ececec;display:block}
+.card .t{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .n{font-weight:600;line-height:1.3}
+.card .d{color:var(--mut);font-size:14px}
+.card .p{margin-top:auto;font-family:"Red Hat Display";font-size:20px;white-space:nowrap}
+.qty{display:inline-block;background:var(--ball);color:#0b1a3a;font-weight:700;border-radius:8px;padding:1px 8px;font-size:13px;margin-left:6px;vertical-align:2px}
+.tip{background:light-dark(#eefbd0,#1b3a12);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:15px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+td{padding:11px 14px;border-top:1px solid var(--line)}tr:first-child td{border-top:0}
+td.v{text-align:right;white-space:nowrap;font-weight:600}
+.nofoto{aspect-ratio:1/1;display:grid;place-items:center;background:light-dark(#eef1f8,#14275a);color:var(--mut);font-size:14px}
+.pend{color:var(--mut);font-size:14px;margin-top:10px}
+.tot td{background:var(--blue);color:#fff;font-weight:700;font-size:18px}
+</style></head><body>
+<section class="hero">
+  <a href="/" style="display:inline-block;color:#fff;background:#ffffff22;border-radius:99px;padding:6px 14px;text-decoration:none;font-weight:600;font-size:14px;margin-bottom:14px">← Revisões App</a>
+  <h1>Minhas compras de fim de ano</h1>
+  <p>Orçamento de R$ 3.000 para raquete, roupas e tênis</p>
+  <div class="big" id="total"></div>
+  <div class="sub" id="sobra"></div>
+  <div class="bar" id="bar"></div>
+  <div class="legend" id="legend"></div>
+</section>
+
+<section class="band">
+  <div class="head"><h2>Raquete (OLX)</h2><b>R$ 848,00</b></div>
+  <div class="grid"><div class="card"><img src="img/raquete.jpg" alt="Raquete Babolat Pure Drive"><div class="t"><div class="n">Raquete Babolat Pure Drive (usada)</div><div class="d">OLX · anúncio R$ 875, no Pix R$ 848</div><div class="p">R$ 848,00</div></div></div></div>
+</section>
+
+<section class="band">
+  <div class="head"><h2>Centauro</h2><b id="tCent"></b></div>
+  <div class="grid" id="gCent"></div>
+  <div class="tip" id="pix"></div>
+</section>
+
+<section class="band">
+  <div class="head"><h2>Dafiti</h2><b id="tDaf"></b></div>
+  <div class="grid" id="gDaf"></div>
+</section>
+
+<section class="band">
+  <div class="head"><h2>Resumo</h2></div>
+  <table><tbody id="res"></tbody></table>
+</section>
+
+<script>
+{
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const BUDGET=3000, RAQ=848;
+const cent=[
+ {n:'Camiseta Esportiva Infantil X 604 Penalty',d:'Chumbo · tamanho 14',img:'img/penalty.jpg',q:1,card:54.90,pix:54.90},
+ {n:'Camisa Nike Park VIII Infantil',d:'Branco/preto · tamanho G',img:'img/nike-park.jpg',q:1,card:63.15,pix:59.99},
+ {n:'Calção Nike Dri-Fit Park III Júnior',d:'Branco/preto · tamanho 14',img:'img/calcao.jpg',q:4,card:63.15,pix:59.99},
+ {n:'Tênis adidas Streettalk',d:'Preto/branco · tamanho 37',img:'img/tenis.jpg',q:1,card:249.99,pix:237.49},
+ {n:'Camiseta Polo Asics Infantil',d:'Branca · tamanho 14',img:'img/polo-branca.jpg',q:1,card:63.15,pix:59.99},
+ {n:'Camiseta Polo Asics Infantil',d:'Azul-escuro · tamanho 14',img:'img/polo-azul.jpg',q:1,card:63.15,pix:59.99}
+];
+const daf=[
+ {n:'Polo Infantil Hering de tricô leve',d:'Off-white · tamanho 14',img:'img/polo-trico.jpg',p:139.99},
+ {n:'Polo Calvin Klein Jeans Logo Re Issue',d:'Azul-marinho · tamanho 14',img:'img/polo-ck.jpg',p:169.00},
+ {n:'Camiseta Reserva Mini Pica-Pau Prainha',d:'Branca · tamanho 14',img:'img/reserva-prainha.jpg',p:89.00},
+ {n:'Camiseta Reserva Mini Pica-Pau Bordado Brasa',d:'Branca, manga longa · tamanho 14',img:'img/reserva-bordado.jpg',p:99.00},
+ {n:'Camiseta Hering Kids estampada',d:'Bege, praia e coqueiros · tamanho 14',img:'img/hering-estampada.jpg',p:57.64},
+ {n:'Camiseta Hering Kids Básica',d:'Azul · tamanho 14',img:'img/hering-azul.jpg',p:35.99},
+ {n:'Kit 3 camisetas básicas Hering',d:'Brancas, slim · tamanho 14',img:'img/kit3-hering.jpg',p:89.99},
+ {n:'Calça Alfaiataria Crawling Juvenil',d:'Areia · tamanho 14',img:'img/calca-areia.jpg',p:125.91},
+ {n:'Calça Sarja Crawling Skinny Juvenil',d:'Preta · tamanho 14',img:'img/calca-preta.jpg',p:116.91},
+ {n:'Bermuda Alfaiataria Crawling Juvenil',d:'Areia · tamanho 14',img:'img/bermuda-areia.jpg',p:107.91},
+ {n:'Bermuda Sarja Crawling Juvenil',d:'Preta · tamanho 14',img:'img/bermuda-preta.jpg',p:107.91},
+ {n:'Kit 10 cuecas boxer Lupo',d:'Preto e cinza · tamanho P · preço no Pix',img:'img/cuecas.jpg',p:184.99},
+ {n:'Meias Linear Kids adidas, 3 pares',d:'Tamanho 2G',img:'img/meias.jpg',p:69.99}
+];
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const tC=Math.round(sum(cent,x=>x.card*x.q)*100)/100;
+const tP=Math.round(sum(cent,x=>x.pix*x.q)*100)/100;
+const tD=Math.round(sum(daf,x=>x.p)*100)/100;
+const tot=RAQ+tC+tD;
+document.getElementById('total').textContent=brl(tot);
+document.getElementById('sobra').textContent='de '+brl(BUDGET)+' · sobram '+brl(BUDGET-tot);
+const parts=[['Raquete (OLX)',RAQ,'#ffffff'],['Centauro',tC,'#c6f432'],['Dafiti',tD,'#7fb0ff']];
+document.getElementById('bar').innerHTML=parts.map(p=>`<span style="width:${p[1]/BUDGET*100}%;background:${p[2]}"></span>`).join('');
+document.getElementById('legend').innerHTML=parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]}: ${brl(p[1])}</span>`).join('');
+document.getElementById('tCent').textContent=brl(tC);
+document.getElementById('gCent').innerHTML=cent.map(x=>`<div class="card"><img src="${x.img}" alt="${x.n}" loading="lazy"><div class="t"><div class="n">${x.n}${x.q>1?`<span class="qty">${x.q}×</span>`:''}</div><div class="d">${x.d}</div><div class="p">${brl(x.card*x.q)}</div></div></div>`).join('');
+document.getElementById('pix').innerHTML=`<b>Pagando no Pix sai mais barato:</b> a Centauro cai de ${brl(tC)} para ${brl(tP)}, uma economia de ${brl(tC-tP)}.`;
+document.getElementById('tDaf').textContent=brl(tD);
+document.getElementById('gDaf').innerHTML=daf.map(x=>`<div class="card">${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">`:'<div class="nofoto">foto em breve</div>'}<div class="t"><div class="n">${x.n}</div><div class="d">${x.d}</div><div class="p">${brl(x.p)}</div></div></div>`).join('');
+document.getElementById('res').innerHTML=parts.map(p=>`<tr><td>${p[0]}</td><td class="v">${brl(p[1])}</td></tr>`).join('')+`<tr class="tot"><td>Total</td><td class="v">${brl(tot)}</td></tr><tr><td>Sobra do orçamento</td><td class="v">${brl(BUDGET-tot)}</td></tr>`;
+}
+</script>
+</body></html>

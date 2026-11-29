@@ -79,6 +79,14 @@ export function Inicio({ irPara, estudar }: { irPara(a: Aba): void; estudar(mate
         </div>
       </a>
 
+      <a className="cartao linha clicavel" href="/compras/" style={{ textDecoration: 'none', color: 'inherit' }}>
+        <span style={{ fontSize: 28 }}>🛍️</span>
+        <div className="cresce">
+          <strong>Minhas compras de R$ 3.000</strong>
+          <p className="suave">Raquete, Centauro e Dafiti, com fotos e o total</p>
+        </div>
+      </a>
+
       <a className="cartao linha clicavel" href="/plantao-esportivo/dicas.html" style={{ textDecoration: 'none', color: 'inherit' }}>
         <span style={{ fontSize: 28 }}>🔎</span>
         <div className="cresce">
