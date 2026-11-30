@@ -63,6 +63,8 @@ export function Inicio({ irPara, estudar }: { irPara(a: Aba): void; estudar(mate
         </div>
       </div>
 
+      <h2 style={{ fontSize: 20, fontWeight: 800, margin: '18px 4px 2px' }}>📚 Escola</h2>
+
       <a className="cartao linha clicavel" href="/quiz-africa/" style={{ textDecoration: 'none', color: 'inherit' }}>
         <span style={{ fontSize: 28 }}>🥁</span>
         <div className="cresce">
@@ -76,14 +78,6 @@ export function Inicio({ irPara, estudar }: { irPara(a: Aba): void; estudar(mate
         <div className="cresce">
           <strong>Slides: Plantão Esportivo</strong>
           <p className="suave">10 slides sobre o plantão e 9 esportes</p>
-        </div>
-      </a>
-
-      <a className="cartao linha clicavel" href="/compras/" style={{ textDecoration: 'none', color: 'inherit' }}>
-        <span style={{ fontSize: 28 }}>🛍️</span>
-        <div className="cresce">
-          <strong>Minhas compras de R$ 3.000</strong>
-          <p className="suave">Raquete, Centauro e Dafiti, com fotos e o total</p>
         </div>
       </a>
 
@@ -110,6 +104,26 @@ export function Inicio({ irPara, estudar }: { irPara(a: Aba): void; estudar(mate
           <p className="suave">30 perguntas de regras, medidas e curiosidades</p>
         </div>
       </a>
+
+      <h2 style={{ fontSize: 20, fontWeight: 800, margin: '18px 4px 2px' }}>🛍️ Minhas compras e organização</h2>
+
+      <a className="cartao linha clicavel" href="/fini/" style={{ textDecoration: 'none', color: 'inherit' }}>
+        <span style={{ fontSize: 28 }}>🍬</span>
+        <div className="cresce">
+          <strong>Minhas balas Fini</strong>
+          <p className="suave">Vendas, estoque e organização das balas</p>
+        </div>
+      </a>
+
+      <a className="cartao linha clicavel" href="/compras/" style={{ textDecoration: 'none', color: 'inherit' }}>
+        <span style={{ fontSize: 28 }}>🛍️</span>
+        <div className="cresce">
+          <strong>Minhas compras de R$ 3.000</strong>
+          <p className="suave">Raquete, Centauro e Dafiti, com fotos e o total</p>
+        </div>
+      </a>
+
+      <h2 style={{ fontSize: 20, fontWeight: 800, margin: '18px 4px 2px' }}>⚙️ Ferramentas</h2>
 
       <button className="cartao linha clicavel" onClick={() => irPara('foco')}>
         <Icone nome="foco" />

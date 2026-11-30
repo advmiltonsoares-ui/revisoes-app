@@ -38,6 +38,8 @@ table{width:100%;border-collapse:collapse;background:var(--card);border:1px soli
 td{padding:11px 14px;border-top:1px solid var(--line)}tr:first-child td{border-top:0}
 td.v{text-align:right;white-space:nowrap;font-weight:600}
 .nofoto{aspect-ratio:1/1;display:grid;place-items:center;background:light-dark(#eef1f8,#14275a);color:var(--mut);font-size:14px}
+.buy{display:block;text-align:center;margin-top:8px;padding:11px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;min-height:44px}
+.buy:focus-visible{outline:3px solid var(--ball)}
 .pend{color:var(--mut);font-size:14px;margin-top:10px}
 .tot td{background:var(--blue);color:#fff;font-weight:700;font-size:18px}
 </style></head><body>
@@ -53,7 +55,7 @@ td.v{text-align:right;white-space:nowrap;font-weight:600}
 
 <section class="band">
   <div class="head"><h2>Raquete (OLX)</h2><b>R$ 848,00</b></div>
-  <div class="grid"><div class="card"><img src="img/raquete.jpg" alt="Raquete Babolat Pure Drive"><div class="t"><div class="n">Raquete Babolat Pure Drive (usada)</div><div class="d">OLX · anúncio R$ 875, no Pix R$ 848</div><div class="p">R$ 848,00</div></div></div></div>
+  <div class="grid"><div class="card"><img src="img/raquete.jpg" alt="Raquete Babolat Pure Drive"><div class="t"><div class="n">Raquete Babolat Pure Drive (usada)</div><div class="d">OLX · anúncio R$ 875, no Pix R$ 848 · combinar com o vendedor no app da OLX</div><div class="p">R$ 848,00</div></div></div></div>
 </section>
 
 <section class="band">
@@ -76,6 +78,10 @@ td.v{text-align:right;white-space:nowrap;font-weight:600}
 {
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const BUDGET=3000, RAQ=848;
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const linkC=n=>'https://www.centauro.com.br/busca/'+slug(n);
+const linkD=n=>'https://www.dafiti.com.br/catalog/?q='+encodeURIComponent(n);
+const btn=u=>`<a class="buy" href="${u}" target="_blank" rel="noopener">Comprar</a>`;
 const cent=[
  {n:'Camiseta Esportiva Infantil X 604 Penalty',d:'Chumbo · tamanho 14',img:'img/penalty.jpg',q:1,card:54.90,pix:54.90},
  {n:'Camisa Nike Park VIII Infantil',d:'Branco/preto · tamanho G',img:'img/nike-park.jpg',q:1,card:63.15,pix:59.99},
@@ -110,10 +116,10 @@ const parts=[['Raquete (OLX)',RAQ,'#ffffff'],['Centauro',tC,'#c6f432'],['Dafiti'
 document.getElementById('bar').innerHTML=parts.map(p=>`<span style="width:${p[1]/BUDGET*100}%;background:${p[2]}"></span>`).join('');
 document.getElementById('legend').innerHTML=parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]}: ${brl(p[1])}</span>`).join('');
 document.getElementById('tCent').textContent=brl(tC);
-document.getElementById('gCent').innerHTML=cent.map(x=>`<div class="card"><img src="${x.img}" alt="${x.n}" loading="lazy"><div class="t"><div class="n">${x.n}${x.q>1?`<span class="qty">${x.q}×</span>`:''}</div><div class="d">${x.d}</div><div class="p">${brl(x.card*x.q)}</div></div></div>`).join('');
+document.getElementById('gCent').innerHTML=cent.map(x=>`<div class="card"><img src="${x.img}" alt="${x.n}" loading="lazy"><div class="t"><div class="n">${x.n}${x.q>1?`<span class="qty">${x.q}×</span>`:''}</div><div class="d">${x.d}</div><div class="p">${brl(x.card*x.q)}</div>${btn(linkC(x.n))}</div></div>`).join('');
 document.getElementById('pix').innerHTML=`<b>Pagando no Pix sai mais barato:</b> a Centauro cai de ${brl(tC)} para ${brl(tP)}, uma economia de ${brl(tC-tP)}.`;
 document.getElementById('tDaf').textContent=brl(tD);
-document.getElementById('gDaf').innerHTML=daf.map(x=>`<div class="card">${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">`:'<div class="nofoto">foto em breve</div>'}<div class="t"><div class="n">${x.n}</div><div class="d">${x.d}</div><div class="p">${brl(x.p)}</div></div></div>`).join('');
+document.getElementById('gDaf').innerHTML=daf.map(x=>`<div class="card">${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">`:'<div class="nofoto">foto em breve</div>'}<div class="t"><div class="n">${x.n}</div><div class="d">${x.d}</div><div class="p">${brl(x.p)}</div>${btn(linkD(x.n))}</div></div>`).join('');
 document.getElementById('res').innerHTML=parts.map(p=>`<tr><td>${p[0]}</td><td class="v">${brl(p[1])}</td></tr>`).join('')+`<tr class="tot"><td>Total</td><td class="v">${brl(tot)}</td></tr><tr><td>Sobra do orçamento</td><td class="v">${brl(BUDGET-tot)}</td></tr>`;
 }
 </script>
