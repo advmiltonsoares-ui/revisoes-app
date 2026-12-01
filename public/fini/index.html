@@ -330,6 +330,9 @@ if(!S.seed1201){const base=new Date(2026,11,1,12,0).getTime();
 if(!S.seed1201b){const tb=new Date(2026,11,1,12,0).getTime();const Q={0:new Date(2026,11,1,19,43).getTime(),1:new Date(2026,10,30,11,30).getTime(),2:new Date(2026,10,30,11,0).getTime()};
  S.vendas.forEach(v=>{const k=v.t-tb;if(k in Q)v.quando=Q[k]});S.seed1201b=1;save()}
 
+if(!S.seed1201c){const tb=new Date(2026,11,1,12,0).getTime();const Q={1:new Date(2026,10,30,23,30).getTime(),2:new Date(2026,10,30,23,0).getTime()};
+ S.vendas.forEach(v=>{const k=v.t-tb;if(k in Q)v.quando=Q[k]});S.seed1201c=1;save()}
+
 (async()=>{let db=null;try{db=await claude.use("db")}catch(e){}
  if(!db){status('Salvo só neste aparelho');return}
  ref=db.doc("loja/estado");let primeiro=true;
