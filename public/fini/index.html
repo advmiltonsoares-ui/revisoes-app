@@ -309,6 +309,13 @@ const abas=['v','e','r','c'];
 function aba(a){abas.forEach(x=>{$('v-'+x).hidden=x!==a;$('t-'+x).setAttribute('aria-selected',x===a)});$('cart').hidden=a!=='v';document.body.style.paddingBottom=a==='v'?'110px':'24px'}
 abas.forEach(x=>$('t-'+x).onclick=()=>aba(x));
 
+if(!S.seed1201){const base=new Date(2026,11,1,12,0).getTime();
+ [[{'minhocas-citricas':1,'tubes':1},0],[{'fazendo-arte':1,'minhocas-citricas':1},1],[{'minhocas-brilho':1},2]].forEach(([it,k])=>{
+  const n=Object.values(it).reduce((a,b)=>a+b,0),v=preco(n),L=detalhar(it,S.av,S.cb),c=L.reduce((a,l)=>a+l.custo,0);
+  for(const id in it){const s=S.sab.find(x=>x.id===id);if(s)s.est=Math.max(0,s.est-it[id])}
+  S.vendas.push({t:base+k,quando:base+k*60000,itens:it,valor:v,forma:'Não informado',taxa:0,linhas:L,custo:c,lucro:v-c})});
+ S.seed1201=1;save()}
+
 (async()=>{let db=null;try{db=await claude.use("db")}catch(e){}
  if(!db){status('Salvo só neste aparelho');return}
  ref=db.doc("loja/estado");let primeiro=true;
