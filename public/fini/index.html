@@ -333,6 +333,11 @@ if(!S.seed1201b){const tb=new Date(2026,11,1,12,0).getTime();const Q={0:new Date
 if(!S.seed1201c){const tb=new Date(2026,11,1,12,0).getTime();const Q={1:new Date(2026,10,30,23,30).getTime(),2:new Date(2026,10,30,23,0).getTime()};
  S.vendas.forEach(v=>{const k=v.t-tb;if(k in Q)v.quando=Q[k]});S.seed1201c=1;save()}
 
+if(!S.seed1203){const tb=new Date(2026,11,1,12,0).getTime();
+ S.vendas.forEach(v=>{const k=v.t-tb;if(k===2&&(!v.forma||v.forma==='Não informado'))v.forma='Pix';if(k===1&&(!v.forma||v.forma==='Não informado'))v.forma='Dinheiro'});
+ const pai=S.dividas.find(d=>d.id==='pai');if(pai){pai.pagos=pai.pagos||[];if(!pai.pagos.some(x=>x.t===1796094540000))pai.pagos.push({t:1796094540000,valor:25,obs:''})}
+ S.seed1203=1;save()}
+
 (async()=>{let db=null;try{db=await claude.use("db")}catch(e){}
  if(!db){status('Salvo só neste aparelho');return}
  ref=db.doc("loja/estado");let primeiro=true;
