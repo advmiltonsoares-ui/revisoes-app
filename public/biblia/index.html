@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Bíblia"><meta name="theme-color" content="#7a1f3d"><link rel="apple-touch-icon" href="/biblia/apple-touch-icon.png"><link rel="manifest" href="/biblia/manifest.webmanifest">
+<title>Jornada da Bíblia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: acolhedor e reverente, mas com energia de jogo de jornada
+   IDEA: um caderno de viagem: a Bíblia como uma trilha de 66 paradas
+   PICTURE: o anel de progresso e a trilha colorida dos livros
+   COLOUR and TYPE: vinho dominante, branco, dourado de acento; cores por seção; Fraunces + Literata + Inter
+   LAYOUT: faixa vinho no topo, cartões em coluna, barra de abas embaixo */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f6,#140c10);--card:light-dark(#fff,#21151b);--ink:light-dark(#22141a,#f5e9ee);--mute:light-dark(#7a6870,#b9a3ad);--line:light-dark(#eadfe3,#3a2830);--wine:#7a1f3d;--wine2:#5a1029;--gold:#d9a441;--soft:light-dark(#f3ebee,#2c1c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto}
+header.top{padding-top:calc(20px + env(safe-area-inset-top)) !important;background:radial-gradient(120% 140% at 90% -30%,#a8335c 0,var(--wine) 45%,var(--wine2) 100%);color:#fff;padding:20px max(5vw,16px) 22px}
+h1{font:700 clamp(30px,6vw,42px)/1.05 Fraunces,serif;margin:0}
+.sub{opacity:.9;margin:4px 0 0;font-size:15px}
+h2{font:700 22px/1.2 Fraunces,serif;margin:22px 0 10px}
+main{padding:16px max(5vw,16px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.tap{cursor:pointer;transition:transform .15s}.tap:active{transform:scale(.98)}
+.hero{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:center;margin-top:16px;background:rgba(255,255,255,.12);border-radius:20px;padding:14px;color:#fff;border:0;text-align:left;width:100%}
+.ring{width:132px;height:132px;position:relative;display:block}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 28px Fraunces,serif;text-align:center;line-height:1}
+.ring b small{display:block;font:600 11px Inter,sans-serif;opacity:.85;margin-top:4px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kp button{background:rgba(255,255,255,.14);border:0;border-radius:14px;padding:8px 10px;text-align:left;color:#fff}
+.kp b{display:block;font:700 20px Fraunces,serif}.kp span{font-size:12px;opacity:.9}
+.today{display:grid;gap:10px}
+.today .t{font:700 20px Fraunces,serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.chip.done{background:var(--wine);color:#fff;border-color:var(--wine)}
+.btn{min-height:46px;border-radius:999px;border:0;padding:0 18px;font-weight:700;background:var(--wine);color:#fff}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.gold{background:var(--gold);color:#2a1a00}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.vday{border-left:5px solid var(--gold)}
+.vday p{font:400 19px/1.5 Literata,serif;margin:6px 0}
+.mute{color:var(--mute);font-size:14px}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.medal{border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center;background:var(--card);font-size:12px;font-weight:600}
+.medal i{display:block;width:40px;height:40px;margin:0 auto 6px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:700 16px Fraunces,serif;font-style:normal;color:var(--mute)}
+.medal.on i{background:var(--gold);color:#2a1a00}.medal:not(.on){opacity:.6}
+/* jornada */
+.sec{margin:18px 0 8px;display:flex;align-items:center;gap:8px;font:700 18px Fraunces,serif}
+.sec i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.trail{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.bk{border:0;border-radius:18px;padding:12px;text-align:left;color:#fff;position:relative;overflow:hidden;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.bk b{font:700 17px/1.15 Fraunces,serif}.bk small{font-size:12px;opacity:.9}
+.bk .bar{height:6px;background:rgba(255,255,255,.3);border-radius:9px;margin-top:8px;overflow:hidden}.bk .bar i{display:block;height:100%;background:#fff}
+.bk.full::after{content:"✓";position:absolute;top:8px;right:10px;font-weight:700}
+/* leitor */
+.rbar{position:sticky;top:0;padding-top:calc(8px + env(safe-area-inset-top)) !important;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,12px)}
+.rbar .wrap{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#rLivro{flex:1 1 auto;text-align:left}#rVer{flex:0 0 auto;max-width:130px}
+.sel{min-height:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 10px;font-weight:600;font-size:15px}
+.ib{min-width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.ib[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.chead{text-align:center;margin:18px 0 6px}
+.chead small{display:block;color:var(--mute);font-size:13px;letter-spacing:.02em}
+.chead b{font:700 clamp(30px,7vw,44px)/1.05 Fraunces,serif}
+.text{font-family:Literata,serif;line-height:1.75;max-width:66ch;margin:0 auto}
+.text .v{cursor:pointer;border-radius:6px;padding:1px 2px;transition:background .2s}
+.text .v sup{font:700 11px Inter,sans-serif;color:var(--wine);margin-right:3px}
+.text .v.fav{background:light-dark(#fbe6a8,#5c4511)}
+.text .v.sel1{outline:2px solid var(--gold)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cmp h4{margin:0 0 6px;font:700 13px Inter,sans-serif;color:var(--mute)}
+.cmp .p{margin:0 0 8px}
+.nav2{display:flex;justify-content:space-between;gap:8px;margin:24px auto;max-width:66ch}
+.done-btn{display:block;width:100%;max-width:66ch;margin:20px auto 0;min-height:54px;font-size:17px}
+.ext{display:flex;gap:6px;flex-wrap:wrap;margin:14px auto 0;max-width:66ch}
+.ext a{font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--ink);text-decoration:none;background:var(--card)}
+.th-sepia{--bg:#f4ecd8;--card:#fbf5e6;--ink:#3b2f1e;--line:#e2d5b8;--mute:#7c6a4f;--soft:#efe4c8;color-scheme:light}
+.th-night{--bg:#0e0a0c;--card:#1a1216;--ink:#eadfe3;--line:#33252b;--mute:#a8939c;--soft:#281b21;color-scheme:dark}
+/* busca */
+.sbox{display:flex;gap:8px}.sbox input{flex:1;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.res{display:grid;gap:8px;margin-top:12px}
+.res button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.res b{color:var(--wine);font-size:13px}.res p{margin:2px 0 0;font:400 16px/1.5 Literata,serif}
+mark{background:light-dark(#fbe6a8,#5c4511);color:inherit;border-radius:3px}
+/* abas */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav.tabs button{background:none;border:0;min-height:62px;font-size:12px;font-weight:700;color:var(--mute);display:grid;place-items:center;gap:2px;padding:6px 0}
+nav.tabs button svg{width:24px;height:24px}
+nav.tabs button[aria-selected=true]{color:var(--wine)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:end center;z-index:40}
+.sheet{background:var(--card);color:var(--ink);width:100%;max-width:620px;border-radius:24px 24px 0 0;padding:18px max(5vw,18px) calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.sheet h3{font:700 22px Fraunces,serif;margin:0 0 8px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal span{aspect-ratio:1;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:12px}
+.cal span.on{background:var(--wine);color:#fff;font-weight:700}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.cgrid button{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:700}
+.cgrid button.done{background:var(--wine);color:#fff;border-color:var(--wine)}
+.plans{display:grid;gap:8px}
+.plans button{text-align:left;border:2px solid var(--line);border-radius:16px;padding:12px;background:var(--card)}
+.plans button[aria-pressed=true]{border-color:var(--wine);background:var(--soft)}
+[hidden]{display:none!important}
+@media(max-width:480px){.hero{grid-template-columns:110px minmax(0,1fr)}.ring{width:110px;height:110px}.cmp{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+
+<section id="v-inicio">
+<header class="top"><div class="wrap">
+<h1>Jornada da Bíblia</h1>
+<p class="sub" id="saud">Uma parada por dia até ler a Bíblia inteira.</p>
+<div class="hero" id="hProg">
+<button class="ring tap" data-det="prog" style="background:none;border:0;padding:0;color:#fff" aria-label="Ver detalhes do progresso"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="12"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="#d9a441" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg><b><span id="pPct">0%</span><small>da Bíblia</small></b></button>
+ <div class="kp">
+  <button data-det="caps"><b id="kCaps">0</b><span>capítulos lidos</span></button>
+  <button data-det="seq"><b id="kSeq">0</b><span>dias seguidos</span></button>
+  <button data-det="livros"><b id="kLiv">0</b><span>livros concluídos</span></button>
+  <button data-det="plano"><b id="kPlano">—</b><span id="kPlanoL">no plano</span></button>
+ </div>
+</div>
+</div></header>
+<main><div class="wrap">
+ <div class="card today"><div class="mute">Leitura de hoje · <span id="tPlano"></span></div><div class="t" id="tTit"></div><div class="chips" id="tChips"></div><div class="row"><button class="btn" id="tGo">Começar a leitura</button><button class="btn ghost" id="tPlanos">Trocar plano</button></div></div>
+ <h2>Versículo do dia</h2>
+ <div class="card vday tap" id="vDay"><div class="mute" id="vRef"></div><p id="vTxt">Carregando…</p><div class="mute">Toque para ler o capítulo</div></div>
+ <h2>Continuar de onde parou</h2>
+ <div class="card tap" id="cont"></div>
+ <h2>Medalhas</h2>
+ <div class="medals" id="medals"></div>
+ <p class="mute" style="margin-top:22px" id="sync">Salvo neste aparelho.</p>
+</div></main>
+</section>
+
+<section id="v-jornada" hidden>
+<header class="top"><div class="wrap"><h1>A trilha</h1><p class="sub">66 livros, uma estrada. Toque num livro para conhecer a história antes de ler.</p></div></header>
+<main><div class="wrap" id="trail"></div></main>
+</section>
+
+<section id="v-ler" hidden>
+<div class="rbar"><div class="wrap">
+ <button class="sel" id="rLivro" aria-label="Escolher livro e capítulo"></button>
+ <select class="sel" id="rVer" aria-label="Versão"></select>
+ <button class="ib" id="rCmp" aria-pressed="false" title="Comparar versões">⇆</button>
+ <button class="ib" id="rAudio" title="Ouvir capítulo">▶</button>
+ <button class="ib" id="rFmenos" title="Letra menor">A−</button><button class="ib" id="rFmais" title="Letra maior">A+</button>
+ <button class="ib" id="rTema" title="Tema de leitura" style="padding:0 8px">Tema</button>
+</div></div>
+<main><div class="wrap">
+ <div class="chead"><small id="cSec"></small><b id="cTit"></b><div class="mute" id="cInfo"></div></div>
+ <div id="cIntro" class="card" style="max-width:66ch;margin:10px auto 16px" hidden></div>
+ <div id="cTxt" class="text"></div>
+ <button class="btn done-btn" id="cDone">Concluir capítulo</button>
+ <div class="nav2"><button class="btn ghost" id="cPrev">← Anterior</button><button class="btn ghost" id="cNext">Próximo →</button></div>
+ <div class="mute" style="max-width:66ch;margin:0 auto">Ler este capítulo em outras versões (abre no site Bíblia Online):</div>
+ <div class="ext" id="cExt"></div>
+ <p class="mute" style="max-width:66ch;margin:14px auto 0;font-size:12px" id="cCred"></p>
+</div></main>
+</section>
+
+<section id="v-buscar" hidden>
+<header class="top"><div class="wrap"><h1>Buscar</h1><p class="sub">Encontre qualquer palavra em toda a Bíblia.</p></div></header>
+<main><div class="wrap">
+ <form class="sbox" id="sForm"><input id="sQ" placeholder="Ex.: amor, Davi, não temas" aria-label="Palavra ou frase"><button class="btn">Buscar</button></form>
+ <p class="mute" id="sInfo"></p><div class="res" id="sRes"></div>
+</div></main>
+</section>
+
+<section id="v-favs" hidden>
+<header class="top"><div class="wrap"><h1>Meus versículos</h1><p class="sub">Toque num versículo durante a leitura para guardar aqui.</p></div></header>
+<main><div class="wrap"><div class="res" id="fRes"></div></div></main>
+</section>
+
+<nav class="tabs" role="tablist">
+ <button data-tab="inicio" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+ <button data-tab="jornada" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19c4 0 4-6 8-6s4-6 8-6"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="7" r="2"/></svg>Trilha</button>
+ <button data-tab="ler" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Ler</button>
+ <button data-tab="buscar" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</button>
+ <button data-tab="favs" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg>Versículos</button>
+</nav>
+<div class="modal" id="mod" hidden><div class="sheet" role="dialog" aria-modal="true"><div id="modBody"></div><button class="btn ghost" style="width:100%;margin-top:14px" id="modX">Fechar</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const LIVROS=[{"n":"Gênesis","a":"gn","g":"lei","h":"Tudo começa aqui: o mundo, a família e a promessa.","r":"Da criação ao dilúvio, de Abraão a José no Egito. Um Deus que fala, cria e escolhe uma família comum para abençoar todas as nações.","p":"Adão, Eva, Noé, Abraão, Sara, Isaque, Jacó, José","c":50,"w":34062,"wc":[717,550,582,583,484,509,550,532,579,485,584,473,404,548,404,387,605,716,973,450,664,548,461,1580,640,756,1090,530,776,931,1249,698,451,691,602,837,816,741,575,527,1247,841,836,761,669,717,875,578,646,614]},{"n":"Êxodo","a":"ex","g":"lei","h":"A maior fuga da história.","r":"Um povo escravizado clama, e Deus levanta Moisés. Pragas, o mar aberto, o maná no deserto e os Dez Mandamentos no Sinai.","p":"Moisés, Arão, Faraó, Miriã","c":40,"w":27818,"wc":[401,564,642,767,533,687,617,848,861,787,277,1178,554,812,586,880,415,652,591,495,722,632,700,404,779,777,485,983,1110,781,385,895,606,888,734,830,630,710,937,683]},{"n":"Levítico","a":"lv","g":"lei","h":"O manual de como chegar perto de um Deus santo.","r":"Sacrifícios, festas e leis de pureza. Por trás das regras, a pergunta: como um povo imperfeito pode viver com Deus no meio dele?","p":"Moisés, Arão, os sacerdotes","c":27,"w":20151,"wc":[414,387,420,892,551,709,864,906,546,551,971,202,1535,1388,837,941,426,569,740,721,482,730,914,461,1230,1017,747]},{"n":"Números","a":"nm","g":"lei","h":"Quarenta anos andando em círculos.","r":"O povo é contado, reclama, se rebela e vaga pelo deserto até uma nova geração estar pronta para entrar na terra.","p":"Moisés, Arão, Calebe, Josué, Balaão","c":36,"w":27494,"wc":[1060,619,1072,1197,777,613,1609,594,586,723,893,334,622,1004,866,1153,305,892,595,659,777,1034,651,535,381,1221,515,611,783,421,1052,902,760,518,778,382]},{"n":"Deuteronômio","a":"dt","g":"lei","h":"O último discurso de Moisés.","r":"Na beira da Terra Prometida, Moisés relembra a jornada e convoca o povo a amar a Deus de todo o coração.","p":"Moisés, Josué","c":34,"w":23842,"wc":[1063,876,712,1313,758,549,731,503,786,526,809,902,518,578,588,596,570,490,544,507,599,730,527,549,454,558,505,1747,742,601,848,1103,670,290]},{"n":"Josué","a":"js","g":"historia","h":"Hora de conquistar a promessa.","r":"Muros que caem, o sol que para e a terra repartida entre as tribos. Coragem e fidelidade na prática.","p":"Josué, Raabe, Calebe","c":24,"w":16514,"wc":[498,672,487,596,477,776,794,1015,698,1201,650,451,757,431,936,229,581,685,828,273,916,1174,472,917]},{"n":"Juízes","a":"jz","g":"historia","h":"Heróis imperfeitos num tempo sem rei.","r":"Um ciclo que se repete: o povo esquece Deus, sofre, clama e é libertado por juízes como Gideão e Sansão.","p":"Débora, Gideão, Sansão, Dalila","c":21,"w":16386,"wc":[834,606,751,674,658,1100,841,866,1450,417,1032,350,686,605,519,954,351,886,931,1253,622]},{"n":"Rute","a":"rt","g":"historia","h":"Uma história de amor e lealdade.","r":"Uma estrangeira viúva decide ficar com a sogra e encontra redenção nos campos de Belém. Dela virá o rei Davi.","p":"Rute, Noemi, Boaz","c":4,"w":2208,"wc":[562,627,445,574]},{"n":"1 Samuel","a":"1sm","g":"historia","h":"Do último juiz ao primeiro rei.","r":"Samuel ouve a voz de Deus, Saul é coroado e cai, e um jovem pastor derruba um gigante.","p":"Ana, Samuel, Saul, Davi, Golias, Jônatas","c":31,"w":22003,"wc":[693,987,482,647,369,640,458,461,840,743,404,678,607,1445,859,628,1535,750,649,1102,423,701,754,575,1269,756,347,710,353,825,313]},{"n":"2 Samuel","a":"2sm","g":"historia","h":"O reinado de Davi: glória e queda.","r":"Davi une a nação, recebe uma promessa eterna, peca gravemente e enfrenta as consequências dentro da própria casa.","p":"Davi, Bate-Seba, Natã, Absalão","c":24,"w":18130,"wc":[601,790,1038,385,553,611,750,414,364,534,712,879,1030,990,971,649,850,1015,1306,753,686,789,733,727]},{"n":"1 Reis","a":"1rs","g":"historia","h":"Sabedoria, templo e um reino dividido.","r":"Salomão constrói o templo, mas o reino se parte. Elias enfrenta os profetas de Baal no monte Carmelo.","p":"Salomão, Roboão, Jeroboão, Elias, Acabe, Jezabel","c":22,"w":21858,"wc":[1323,1343,792,669,491,933,1400,1932,742,756,1141,882,962,853,878,928,592,1221,639,1259,765,1357]},{"n":"2 Reis","a":"2rs","g":"historia","h":"A ladeira até o exílio.","r":"Eliseu faz milagres, reis vão e vêm, e Israel e Judá acabam levados cativos para Assíria e Babilônia.","p":"Eliseu, Naamã, Ezequias, Josias","c":25,"w":20389,"wc":[536,672,726,1169,853,861,704,838,1053,1043,643,619,685,779,963,610,1129,1047,963,556,693,600,1283,532,832]},{"n":"1 Crônicas","a":"1cr","g":"historia","h":"A história de Davi recontada para quem voltou.","r":"Genealogias e o reinado de Davi, com foco na adoração e no preparo do templo.","p":"Davi, os levitas","c":29,"w":18295,"wc":[632,830,334,792,600,1186,744,437,850,342,847,862,347,307,624,756,673,380,563,256,769,544,615,490,508,663,686,748,910]},{"n":"2 Crônicas","a":"2cr","g":"historia","h":"Os reis de Judá vistos pelo templo.","r":"De Salomão ao exílio, mostrando que a fidelidade a Deus levanta e a infidelidade derruba.","p":"Salomão, Josafá, Ezequias, Josias","c":36,"w":22926,"wc":[461,576,420,509,435,1273,660,466,813,480,466,415,574,400,459,409,392,921,318,1032,581,407,679,797,829,634,219,766,953,784,625,950,669,1069,813,672]},{"n":"Esdras","a":"ed","g":"historia","h":"A volta para casa.","r":"Os exilados retornam a Jerusalém, reconstroem o templo e redescobrem a Lei de Deus.","p":"Zorobabel, Esdras, Ciro","c":10,"w":6534,"wc":[327,926,477,640,514,686,748,864,561,791]},{"n":"Neemias","a":"ne","g":"historia","h":"Reconstruir muros em 52 dias.","r":"Um copeiro do rei lidera a reconstrução de Jerusalém com oração, coragem e muita oposição.","p":"Neemias, Esdras, Sambalate","c":13,"w":9363,"wc":[333,622,796,608,564,516,1094,607,1212,613,677,852,869]},{"n":"Ester","a":"et","g":"historia","h":"Uma rainha, um decreto e um momento como este.","r":"Na Pérsia, uma jovem judia arrisca a vida para salvar seu povo. Deus não é citado, mas está em cada virada.","p":"Ester, Mardoqueu, Hamã, Assuero","c":10,"w":5235,"wc":[680,742,522,477,444,430,329,606,913,92]},{"n":"Jó","a":"jó","g":"poesia","h":"Por que o justo sofre?","r":"Um homem perde tudo, discute com os amigos e, no fim, encontra Deus no meio da tempestade.","p":"Jó, Elifaz, Bildade, Zofar, Eliú","c":42,"w":16465,"wc":[572,349,370,308,409,423,352,316,506,351,305,384,374,355,506,339,237,289,423,432,484,422,248,406,88,195,331,428,378,470,647,346,487,567,238,487,382,593,442,326,483,417]},{"n":"Salmos","a":"sl","g":"poesia","h":"150 orações para todo tipo de dia.","r":"Louvor, lamento, raiva, medo e esperança. O livro de canções que ensina a conversar com Deus com sinceridade.","p":"Davi, Asafe, os filhos de Corá","c":150,"w":39769,"wc":[115,182,129,147,232,165,302,171,341,338,138,148,107,139,99,198,269,882,267,165,225,550,111,168,337,162,298,203,180,215,452,215,324,336,513,219,621,338,255,375,242,271,117,415,324,188,138,221,324,365,322,182,135,138,416,244,221,189,330,211,134,207,186,171,256,300,116,643,623,93,417,320,398,372,161,185,320,1162,248,294,263,102,266,220,194,288,104,286,770,296,238,225,86,335,174,213,189,152,164,84,148,444,363,556,601,729,602,187,496,126,155,143,117,92,239,245,27,389,2229,82,101,107,83,112,98,83,102,96,104,99,59,254,64,45,292,336,155,161,397,214,189,137,229,281,300,159,277,195,124,67]},{"n":"Provérbios","a":"pv","g":"poesia","h":"Sabedoria em frases curtas.","r":"Conselhos práticos sobre dinheiro, palavras, trabalho, amizade e família. O começo da sabedoria é temer ao Senhor.","p":"Salomão","c":31,"w":14192,"wc":[469,296,518,390,338,512,387,547,259,501,488,474,394,531,521,519,459,357,450,449,470,462,534,523,474,446,483,494,421,565,461]},{"n":"Eclesiastes","a":"ec","g":"poesia","h":"O sentido da vida debaixo do sol.","r":"Um sábio testa prazer, riqueza e trabalho e conclui: sem Deus, tudo é vaidade. Com Ele, a vida simples ganha sabor.","p":"O Pregador","c":12,"w":5293,"wc":[357,685,482,365,527,307,573,480,542,385,258,332]},{"n":"Cânticos","a":"ct","g":"poesia","h":"O poema de amor da Bíblia.","r":"Um diálogo apaixonado entre noivo e noiva que celebra o amor e a beleza do casamento.","p":"O amado, a amada","c":8,"w":2563,"wc":[334,312,257,345,403,276,281,355]},{"n":"Isaías","a":"is","g":"profetas","h":"O profeta que viu o Messias de longe.","r":"Juízo e consolo, o Servo sofredor e a promessa de novos céus e nova terra.","p":"Isaías, Ezequias, Acaz","c":66,"w":33109,"wc":[696,507,496,178,802,355,621,492,544,807,431,124,506,745,225,369,385,234,627,167,377,583,418,501,329,462,343,761,630,944,297,417,544,446,247,613,986,513,242,705,696,622,627,824,690,314,421,573,771,340,656,373,346,443,346,336,512,471,570,597,343,326,522,295,690,736]},{"n":"Jeremias","a":"jr","g":"profetas","h":"O profeta das lágrimas.","r":"Ele avisou por 40 anos que Jerusalém cairia, foi rejeitado e preso, e anunciou uma nova aliança escrita no coração.","p":"Jeremias, Baruque, Zedequias","c":52,"w":37437,"wc":[460,956,697,777,735,739,875,618,710,603,634,465,684,610,627,593,724,585,483,506,428,766,1057,323,1025,695,671,473,852,614,1100,1283,730,740,579,974,558,829,473,627,586,638,392,1086,127,739,178,1033,1017,1233,1560,970]},{"n":"Lamentações","a":"lm","g":"profetas","h":"O luto por uma cidade destruída.","r":"Cinco poemas de dor pela queda de Jerusalém. No meio do pranto: as misericórdias do Senhor se renovam cada manhã.","p":"Jeremias","c":5,"w":2900,"wc":[667,712,733,515,273]},{"n":"Ezequiel","a":"ez","g":"profetas","h":"Visões impressionantes no exílio.","r":"Rodas de fogo, ossos secos que voltam à vida e um novo templo. Deus continua com seu povo mesmo longe de casa.","p":"Ezequiel","c":48,"w":34115,"wc":[746,236,707,456,549,418,642,563,351,577,609,695,627,647,177,1613,672,803,315,1358,804,717,1170,644,444,575,775,686,602,600,595,906,945,818,352,1010,760,665,772,1379,733,543,807,885,774,769,655,969]},{"n":"Daniel","a":"dn","g":"profetas","h":"Fiel na cova dos leões.","r":"Jovens que não se dobram na Babilônia, a fornalha, a escrita na parede e visões do fim dos tempos.","p":"Daniel, Sadraque, Mesaque, Abede-Nego, Nabucodonosor","c":12,"w":10409,"wc":[560,1383,895,1165,892,838,851,765,869,582,1263,346]},{"n":"Oseias","a":"os","g":"menores","h":"Um amor que não desiste.","r":"O profeta se casa com uma mulher infiel como retrato do amor de Deus por um povo infiel.","p":"Oseias, Gômer","c":14,"w":4455,"wc":[309,556,135,404,314,214,361,271,413,365,269,284,359,201]},{"n":"Joel","a":"jl","g":"menores","h":"Gafanhotos e a promessa do Espírito.","r":"Uma praga vira chamado ao arrependimento e à promessa: derramarei o meu Espírito sobre toda carne.","p":"Joel","c":3,"w":1730,"wc":[439,805,486]},{"n":"Amós","a":"am","g":"menores","h":"Justiça como rio que não seca.","r":"Um boiadeiro denuncia ricos que oprimem os pobres e uma religião sem justiça.","p":"Amós","c":9,"w":3636,"wc":[379,379,347,382,580,343,412,346,468]},{"n":"Obadias","a":"ob","g":"menores","h":"O livro mais curto do Antigo Testamento.","r":"Um único capítulo contra o orgulho de Edom, que se alegrou com a queda do irmão.","p":"Obadias","c":1,"w":566,"wc":[566]},{"n":"Jonas","a":"jn","g":"menores","h":"O profeta que fugiu de Deus.","r":"Uma tempestade, um grande peixe e uma cidade inimiga que se arrepende. E um profeta que fica bravo com a misericórdia.","p":"Jonas","c":4,"w":1190,"wc":[459,187,245,299]},{"n":"Miqueias","a":"mq","g":"menores","h":"Praticar a justiça, amar a misericórdia.","r":"Juízo sobre a corrupção e a promessa de um governante nascido em Belém.","p":"Miqueias","c":7,"w":2688,"wc":[386,331,310,391,372,389,509]},{"n":"Naum","a":"na","g":"menores","h":"A queda de Nínive.","r":"O império cruel da Assíria vai cair. Deus é paciente, mas não deixa o mal impune.","p":"Naum","c":3,"w":1091,"wc":[354,297,440]},{"n":"Habacuque","a":"hc","g":"menores","h":"Um profeta que questiona Deus.","r":"Por que o mal prospera? A resposta: o justo viverá pela fé.","p":"Habacuque","c":3,"w":1294,"wc":[373,513,408]},{"n":"Sofonias","a":"sf","g":"menores","h":"O dia do Senhor está perto.","r":"Um aviso sério que termina com Deus cantando de alegria sobre seu povo.","p":"Sofonias, Josias","c":3,"w":1389,"wc":[467,403,519]},{"n":"Ageu","a":"ag","g":"menores","h":"Terminem a casa de Deus.","r":"Os que voltaram do exílio cuidavam das próprias casas e esqueceram o templo. Ageu os sacode.","p":"Ageu, Zorobabel, Josué o sacerdote","c":2,"w":964,"wc":[380,584]},{"n":"Zacarias","a":"zc","g":"menores","h":"Visões noturnas e um Rei humilde.","r":"Oito visões e a promessa de um rei que chega montado num jumentinho.","p":"Zacarias, Zorobabel","c":14,"w":5437,"wc":[532,277,257,308,291,347,333,588,452,323,422,407,267,633]},{"n":"Malaquias","a":"ml","g":"menores","h":"A última palavra antes do silêncio.","r":"Deus confronta um povo frio e promete enviar um mensageiro. Depois disso, 400 anos de silêncio.","p":"Malaquias","c":4,"w":1592,"wc":[434,497,502,159]},{"n":"Mateus","a":"mt","g":"evangelhos","h":"Jesus, o Rei prometido.","r":"Do nascimento à ressurreição, com o Sermão do Monte e a Grande Comissão. O elo entre o Antigo e o Novo Testamento.","p":"Jesus, Maria, José, João Batista, Pedro, os doze","c":28,"w":20943,"wc":[463,538,348,462,957,752,542,662,755,811,609,1013,1199,614,706,615,555,774,631,667,955,763,787,908,866,1433,1175,383]},{"n":"Marcos","a":"mc","g":"evangelhos","h":"O evangelho mais rápido e cheio de ação.","r":"Curto e direto: Jesus serve, cura, enfrenta poderes e dá a vida. Ótimo para começar.","p":"Jesus, Pedro, os doze","c":16,"w":13011,"wc":[775,606,594,791,782,1145,713,737,1011,1013,633,942,696,1402,792,379]},{"n":"Lucas","a":"lc","g":"evangelhos","h":"Jesus para os de fora.","r":"Escrito por um médico, cheio de detalhes: o filho pródigo, o bom samaritano e Jesus acolhendo pobres, mulheres e pecadores.","p":"Jesus, Maria, Zaqueu, Isabel, Zacarias","c":24,"w":22479,"wc":[1339,964,730,875,824,1079,1068,1255,1310,904,1130,1191,773,706,623,692,650,770,861,839,694,1246,1000,956]},{"n":"João","a":"jo","g":"evangelhos","h":"Para que você creia.","r":"Sete sinais e os grandes 'Eu sou'. O evangelho mais profundo sobre quem Jesus é.","p":"Jesus, Nicodemos, a samaritana, Lázaro, Tomé","c":21,"w":16763,"wc":[913,450,709,973,896,1317,880,1132,734,737,987,964,754,630,536,641,568,816,896,629,601]},{"n":"Atos","a":"atos","g":"atos","h":"Como a igreja incendiou o mundo.","r":"O Espírito desce no Pentecostes e a mensagem vai de Jerusalém até Roma, com Pedro e Paulo.","p":"Pedro, Estêvão, Paulo, Barnabé, Lídia","c":28,"w":22355,"wc":[613,931,597,805,941,328,1329,817,928,1045,634,583,1113,585,834,870,804,601,895,834,995,693,816,582,650,769,1001,762]},{"n":"Romanos","a":"rm","g":"paulo","h":"O evangelho explicado de ponta a ponta.","r":"Todos pecaram, todos podem ser justificados pela fé. A carta mais completa de Paulo.","p":"Paulo","c":16,"w":8866,"wc":[676,570,530,516,483,467,559,830,652,405,742,402,332,513,692,497]},{"n":"1 Coríntios","a":"1co","g":"paulo","h":"Uma igreja cheia de problemas.","r":"Divisões, escândalos e dons espirituais. No meio, o maior texto sobre o amor.","p":"Paulo, a igreja de Corinto","c":16,"w":8739,"wc":[599,347,426,455,303,459,898,289,600,618,649,575,260,769,1069,423]},{"n":"2 Coríntios","a":"2co","g":"paulo","h":"Força na fraqueza.","r":"Paulo abre o coração, defende seu ministério e mostra que a graça de Deus basta.","p":"Paulo, Tito","c":13,"w":5682,"wc":[565,350,366,395,428,328,424,507,341,420,695,551,312]},{"n":"Gálatas","a":"gl","g":"paulo","h":"Livres de verdade.","r":"Uma carta indignada contra quem queria trocar a graça por regras. O fruto do Espírito.","p":"Paulo, Pedro","c":6,"w":2890,"wc":[443,524,605,568,414,336]},{"n":"Efésios","a":"ef","g":"paulo","h":"Quem você é em Cristo.","r":"Escolhidos, salvos pela graça, unidos num só corpo e equipados com a armadura de Deus.","p":"Paulo","c":6,"w":2830,"wc":[460,409,399,582,521,459]},{"n":"Filipenses","a":"fp","g":"paulo","h":"Alegria até na prisão.","r":"Escrita algemado, é a carta mais alegre de Paulo: tudo posso naquele que me fortalece.","p":"Paulo, Timóteo, Epafrodito","c":4,"w":2093,"wc":[607,573,455,458]},{"n":"Colossenses","a":"cl","g":"paulo","h":"Cristo acima de tudo.","r":"Jesus é a imagem do Deus invisível, e nele temos tudo de que precisamos.","p":"Paulo","c":4,"w":1890,"wc":[618,460,453,359]},{"n":"1 Tessalonicenses","a":"1ts","g":"paulo","h":"Esperança para quem perdeu alguém.","r":"Uma igreja nova e perseguida recebe ânimo sobre a volta de Jesus.","p":"Paulo, Silas, Timóteo","c":5,"w":1746,"wc":[239,456,288,357,406]},{"n":"2 Tessalonicenses","a":"2ts","g":"paulo","h":"Calma, ainda não acabou.","r":"Correções sobre o fim dos tempos e um chamado a trabalhar e perseverar.","p":"Paulo","c":3,"w":990,"wc":[276,372,342]},{"n":"1 Timóteo","a":"1tm","g":"paulo","h":"Conselhos a um jovem líder.","r":"Como cuidar de uma igreja: líderes, ensino verdadeiro e o perigo do amor ao dinheiro.","p":"Paulo, Timóteo","c":6,"w":2194,"wc":[430,243,290,291,453,487]},{"n":"2 Timóteo","a":"2tm","g":"paulo","h":"A última carta de Paulo.","r":"Do corredor da morte: combati o bom combate, terminei a corrida, guardei a fé.","p":"Paulo, Timóteo","c":4,"w":1580,"wc":[404,470,286,420]},{"n":"Tito","a":"tt","g":"paulo","h":"Fé que vira atitude.","r":"Organizar igrejas em Creta e viver de um jeito que torne o evangelho atraente.","p":"Paulo, Tito","c":3,"w":935,"wc":[357,261,317]},{"n":"Filemom","a":"fm","g":"paulo","h":"Um bilhete que muda tudo.","r":"Paulo pede a um senhor que receba de volta um escravo fugitivo como irmão.","p":"Paulo, Filemom, Onésimo","c":1,"w":457,"wc":[457]},{"n":"Hebreus","a":"hb","g":"gerais","h":"Jesus é melhor.","r":"Melhor que anjos, que Moisés e que os sacrifícios. E a galeria dos heróis da fé.","p":"Jesus, os heróis da fé","c":13,"w":6496,"wc":[302,431,354,389,303,396,579,341,666,749,847,646,493]},{"n":"Tiago","a":"tg","g":"gerais","h":"Fé sem obras é morta.","r":"Prático e direto: a língua, a riqueza, as provações e a oração.","p":"Tiago","c":5,"w":2113,"wc":[499,508,362,319,425]},{"n":"1 Pedro","a":"1pe","g":"gerais","h":"Esperança no meio do sofrimento.","r":"Para cristãos espalhados e perseguidos: vocês são pedras vivas, povo de Deus.","p":"Pedro","c":5,"w":2313,"wc":[581,524,500,425,283]},{"n":"2 Pedro","a":"2pe","g":"gerais","h":"Cuidado com falsos mestres.","r":"Crescer na fé e lembrar que o Senhor não tarda em sua promessa.","p":"Pedro","c":3,"w":1423,"wc":[440,539,444]},{"n":"1 João","a":"1jo","g":"gerais","h":"Deus é amor.","r":"Como saber que você conhece a Deus: andar na luz e amar os irmãos.","p":"João","c":5,"w":2270,"wc":[221,621,497,451,480]},{"n":"2 João","a":"2jo","g":"gerais","h":"Verdade e amor juntos.","r":"Um bilhete curto a uma senhora e seus filhos.","p":"João","c":1,"w":273,"wc":[273]},{"n":"3 João","a":"3jo","g":"gerais","h":"Hospitalidade que faz diferença.","r":"Elogio a Gaio e alerta contra Diótrefes.","p":"João, Gaio, Diótrefes","c":1,"w":277,"wc":[277]},{"n":"Judas","a":"jd","g":"gerais","h":"Batalhe pela fé.","r":"Uma carta curta e forte contra quem distorce a graça.","p":"Judas","c":1,"w":590,"wc":[590]},{"n":"Apocalipse","a":"ap","g":"profecia","h":"O final que todo mundo precisa ler.","r":"Visões do Cristo glorioso, a batalha contra o mal e a nova Jerusalém onde não haverá mais lágrimas.","p":"Jesus, João, o Cordeiro, a besta","c":22,"w":11284,"wc":[577,753,586,347,395,497,468,370,545,327,542,492,493,615,244,532,508,708,623,460,689,513]}];
+const SEC={lei:['Lei','#b5543a'],historia:['Históricos','#b07a1f'],poesia:['Poesia e sabedoria','#6b4fa0'],profetas:['Profetas maiores','#2f6f8f'],menores:['Profetas menores','#2f8a84'],evangelhos:['Evangelhos','#7a1f3d'],atos:['Igreja nascente','#c2410c'],paulo:['Cartas de Paulo','#1d6b4f'],gerais:['Cartas gerais','#4b5563'],profecia:['Revelação','#3b1d4a']};
+const VERS={blivre:{n:'Bíblia Livre (português)',s:'BLIVRE',cred:'Bíblia Livre (BLIVRE), Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 4.0 Brasil.',lang:'pt-BR'},rv1909:{n:'Reina-Valera 1909 (espanhol)',s:'RV1909',cred:'Reina-Valera 1909, domínio público.',lang:'es-ES'},kjv:{n:'King James (inglês)',s:'KJV',cred:'King James Version (1769), domínio público.',lang:'en-US'},clem:{n:'Vulgata Clementina (latim)',s:'VULG',cred:'Vulgata Clementina (1592), domínio público.',lang:'it-IT'}};
+const EXT=[['nvi','NVI'],['nvt','NVT'],['naa','NAA'],['ara','ARA'],['arc','ARC'],['acf','ACF'],['ntlh','NTLH'],['a21','A21'],['tb','TB'],['kja','KJA']];
+const VDIA=[[43,3,16],[19,23,1],[50,4,13],[24,29,11],[23,41,10],[45,8,28],[20,3,5],[6,1,9],[40,11,28],[25,3,22],[19,46,1],[55,1,7],[58,11,1],[46,13,4],[40,6,33],[19,119,105],[23,40,31],[45,12,2],[48,5,22],[60,5,7],[43,14,6],[49,2,8],[19,37,5],[33,6,8],[19,91,1],[40,5,9],[19,121,1],[47,5,17],[62,4,8],[66,21,4],[19,139,14]];
+const PRIOR=[41,1,43,2,44,8,9,10,17,27,32,42,59,50,18,20,40,6,7,11,12,45,49,48,51,52,53,60,61,62,19,21,58];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TOTAL=LIVROS.reduce((a,l)=>a+l.c,0);
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const min=w=>Math.max(1,Math.round(w/200));
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1800)};
+const PLANOS={
+ ano:{n:'A Bíblia inteira em 1 ano',d:365,seq:()=>LIVROS.flatMap((l,i)=>Array.from({length:l.c},(_,c)=>[i+1,c+1]))},
+ prende:{n:'Comece pelo que prende (1 ano)',d:365,seq:()=>{const o=[...PRIOR,...LIVROS.map((_,i)=>i+1).filter(i=>!PRIOR.includes(i))];return o.flatMap(b=>Array.from({length:LIVROS[b-1].c},(_,c)=>[b,c+1]))}},
+ nt90:{n:'Novo Testamento em 90 dias',d:90,seq:()=>LIVROS.slice(39).flatMap((l,i)=>Array.from({length:l.c},(_,c)=>[i+40,c+1]))},
+ b180:{n:'A Bíblia inteira em 6 meses',d:182,seq:()=>LIVROS.flatMap((l,i)=>Array.from({length:l.c},(_,c)=>[i+1,c+1]))}
+};
+const KEY='jornada-biblia-v1';
+let S={lidos:{},favs:{},dias:{},plano:'prende',inicio:hoje(),ver:'blivre',ver2:'kjv',cmp:false,fonte:19,tema:'',last:[41,1],upd:0};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.lidos)S={...S,...s}}catch(e){}
+let ref=null,writing=false,again=false,tPush=null;
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+async function push(){if(!ref)return;if(writing){again=true;return}writing=true;try{await ref.set(JSON.parse(JSON.stringify(S)));$('sync').textContent='Progresso salvo neste aparelho.'}catch(e){$('sync').textContent='Salvo neste aparelho.'}writing=false;if(again){again=false;push()}}
+const save=()=>{S.upd=Date.now();local();clearTimeout(tPush);tPush=setTimeout(push,800)};
+const k=(b,c)=>b+':'+c;
+const lido=(b,c)=>!!S.lidos[k(b,c)];
+const nLidos=()=>Object.keys(S.lidos).length;
+const livroLidos=b=>{let n=0;for(let c=1;c<=LIVROS[b-1].c;c++)if(lido(b,c))n++;return n};
+function seqDias(){let n=0;const d=new Date();if(!S.dias[hoje()])d.setDate(d.getDate()-1);for(;;){const s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(S.dias[s]){n++;d.setDate(d.getDate()-1)}else break}return n}
+const plano=()=>PLANOS[S.plano]||PLANOS.prende;
+function leituraHoje(){const P=plano(),seq=P.seq(),por=Math.ceil(seq.length/P.d);const pend=seq.filter(([b,c])=>!lido(b,c));const lidosHoje=seq.filter(([b,c])=>S.lidos[k(b,c)]===hoje());const rest=Math.max(0,por-lidosHoje.length);return{por,lista:[...lidosHoje,...pend.slice(0,rest)],seq,pend}}
+function ritmo(){const P=plano(),seq=P.seq(),por=seq.length/P.d;const dias=Math.max(1,Math.floor((new Date(hoje())-new Date(S.inicio))/864e5)+1);const esperado=Math.min(seq.length,Math.round((dias-1)*por));const feitos=seq.filter(([b,c])=>lido(b,c)).length;return{dias,esperado,feitos,dif:Math.round((feitos-esperado)/Math.max(1,por))}}
+const nomeCap=(b,c)=>LIVROS[b-1].n+' '+c;
+const MEDALHAS=[['1º capítulo','1',()=>nLidos()>=1],['7 dias seguidos','7',()=>seqDias()>=7],['Pentateuco','5',()=>[1,2,3,4,5].every(b=>livroLidos(b)===LIVROS[b-1].c)],['Evangelhos','4',()=>[40,41,42,43].every(b=>livroLidos(b)===LIVROS[b-1].c)],['Salmos','150',()=>livroLidos(19)===150],['100 capítulos','100',()=>nLidos()>=100],['Novo Testamento','NT',()=>LIVROS.slice(39).every((l,i)=>livroLidos(i+40)===l.c)],['30 dias seguidos','30',()=>seqDias()>=30],['Antigo Testamento','AT',()=>LIVROS.slice(0,39).every((l,i)=>livroLidos(i+1)===l.c)],['A Bíblia inteira','★',()=>nLidos()>=TOTAL]];
+/* cache de textos */
+const CACHE={};
+async function txt(v,b){const kk=v+'/'+b;if(!CACHE[kk])CACHE[kk]=fetch('/biblia/data/'+v+'/'+b+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete CACHE[kk];throw e});return CACHE[kk]}
+
+/* ===== INÍCIO ===== */
+function renderInicio(){
+ const n=nLidos(),pct=n/TOTAL*100;
+ $('pPct').textContent=(pct<1&&n?pct.toFixed(1):Math.round(pct))+'%';$('ringArc').style.strokeDashoffset=326.7*(1-pct/100);
+ $('kCaps').textContent=n;$('kSeq').textContent=seqDias();$('kLiv').textContent=LIVROS.filter((l,i)=>livroLidos(i+1)===l.c).length;
+ const r=ritmo();$('kPlano').textContent=r.dif===0?'em dia':(r.dif>0?'+'+r.dif:r.dif);$('kPlanoL').textContent=r.dif===0?'no plano':(r.dif>0?'dias adiantado':'dias atrasado');
+ const h=new Date().getHours();$('saud').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+'! Uma parada por dia até ler a Bíblia inteira.';
+ const L=leituraHoje();$('tPlano').textContent=plano().n;
+ const feitosHoje=L.lista.filter(([b,c])=>lido(b,c)).length;
+ if(!L.lista.length){$('tTit').textContent='Plano concluído! Que jornada.';$('tChips').innerHTML='';$('tGo').hidden=true}
+ else{$('tGo').hidden=false;const w=L.lista.reduce((a,[b,c])=>a+LIVROS[b-1].wc[c-1],0);$('tTit').textContent=feitosHoje===L.lista.length?'Leitura de hoje concluída! 🎉':`${L.lista.length} capítulo${L.lista.length>1?'s':''} · cerca de ${min(w)} min`;
+  $('tChips').innerHTML=L.lista.map(([b,c])=>`<button class="chip ${lido(b,c)?'done':''}" data-go="${b}:${c}">${esc(nomeCap(b,c))}</button>`).join('');
+  $('tGo').textContent=feitosHoje===L.lista.length?'Ler mais um capítulo':(feitosHoje?'Continuar':'Começar a leitura')}
+ const [lb,lc]=S.last;$('cont').innerHTML=`<div class="mute">${esc(SEC[LIVROS[lb-1].g][0])}</div><div style="font:700 20px Fraunces,serif">${esc(nomeCap(lb,lc))}</div><div class="mute">${livroLidos(lb)} de ${LIVROS[lb-1].c} capítulos deste livro lidos · toque para abrir</div>`;
+ $('medals').innerHTML=MEDALHAS.map(([t,s,f])=>`<button class="medal ${f()?'on':''}" data-medal="${esc(t)}"><i>${esc(s)}</i>${esc(t)}</button>`).join('');
+ vDia();
+}
+async function vDia(){const d=new Date(),idx=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%VDIA.length;const [b,c,v]=VDIA[idx];$('vRef').textContent=`${LIVROS[b-1].n} ${c}:${v} · ${VERS[S.ver].s}`;$('vDay').dataset.go=b+':'+c+':'+v;try{const t=await txt(S.ver,b);$('vTxt').textContent=(t[c-1]||[])[v-1]||''}catch(e){$('vTxt').textContent='Não consegui carregar o texto agora.'}}
+
+/* ===== DETALHES (todo número abre detalhe) ===== */
+function abrir(html){$('modBody').innerHTML=html;$('mod').hidden=false}
+$('modX').onclick=()=>{$('mod').hidden=true};$('mod').addEventListener('click',e=>{if(e.target.id==='mod')$('mod').hidden=true});
+function det(t){
+ if(t==='caps'||t==='prog'){const at=LIVROS.slice(0,39).reduce((a,l,i)=>a+livroLidos(i+1),0),nt=nLidos()-at;
+  abrir(`<h3>Seu progresso</h3><div class="li"><span>Capítulos lidos</span><b>${nLidos()} de ${TOTAL}</b></div><div class="li"><span>Antigo Testamento</span><b>${at} de 929</b></div><div class="li"><span>Novo Testamento</span><b>${nt} de 260</b></div><h3 style="margin-top:14px;font-size:18px">Por seção</h3>`+Object.entries(SEC).map(([g,[nm,cor]])=>{const ls=LIVROS.map((l,i)=>[l,i+1]).filter(([l])=>l.g===g);const tot=ls.reduce((a,[l])=>a+l.c,0),f=ls.reduce((a,[,b])=>a+livroLidos(b),0);return `<div class="li"><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${cor};margin-right:6px"></i>${nm}</span><b>${f}/${tot} · ${Math.round(f/tot*100)}%</b></div>`}).join(''))}
+ if(t==='seq'){let h='';const d=new Date();d.setDate(d.getDate()-34);for(let i=0;i<35;i++){const s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');h+=`<span class="${S.dias[s]?'on':''}" title="${s}">${d.getDate()}</span>`;d.setDate(d.getDate()+1)}
+  abrir(`<h3>${seqDias()} dias seguidos</h3><p class="mute">Os dias em vinho são os dias em que você leu pelo menos um capítulo (últimas 5 semanas). Dias com leitura no total: <b>${Object.keys(S.dias).length}</b>.</p><div class="cal">${h}</div>`)}
+ if(t==='livros'){abrir(`<h3>Livros</h3>`+LIVROS.map((l,i)=>{const f=livroLidos(i+1);return `<div class="li"><span>${f===l.c?'✓ ':''}${esc(l.n)}</span><b>${f}/${l.c}</b></div>`}).join(''))}
+ if(t==='plano'){const r=ritmo(),L=leituraHoje();abrir(`<h3>${esc(plano().n)}</h3><div class="li"><span>Começou em</span><b>${S.inicio.split('-').reverse().join('/')}</b></div><div class="li"><span>Dia do plano</span><b>${r.dias} de ${plano().d}</b></div><div class="li"><span>Capítulos por dia</span><b>${L.por}</b></div><div class="li"><span>Lidos no plano</span><b>${r.feitos} de ${L.seq.length}</b></div><div class="li"><span>Esperado até hoje</span><b>${r.esperado}</b></div><div class="li"><span>Situação</span><b>${r.dif===0?'em dia':r.dif>0?r.dif+' dia(s) adiantado':(-r.dif)+' dia(s) atrasado'}</b></div><button class="btn" style="width:100%;margin-top:12px" id="mPlanos">Trocar plano</button>`);$('mPlanos').onclick=planos}
+}
+$('hProg').addEventListener('click',e=>{const b=e.target.closest('[data-det]');det(b?b.dataset.det:'prog')});
+function planos(){abrir(`<h3>Escolha seu plano</h3><div class="plans">`+Object.entries(PLANOS).map(([id,p])=>{const n=p.seq().length;return `<button data-plano="${id}" aria-pressed="${S.plano===id}"><b>${esc(p.n)}</b><div class="mute">${n} capítulos · ${Math.ceil(n/p.d)} por dia · uns ${min(p.seq().reduce((a,[b,c])=>a+LIVROS[b-1].wc[c-1],0)/p.d)} min por dia</div></button>`}).join('')+`</div><p class="mute">Trocar de plano recomeça a contagem de dias a partir de hoje. Os capítulos já lidos continuam valendo.</p>`);
+ $('modBody').querySelectorAll('[data-plano]').forEach(b=>b.onclick=()=>{S.plano=b.dataset.plano;S.inicio=hoje();save();$('mod').hidden=true;renderInicio();toast('Plano escolhido: '+plano().n)})}
+$('tPlanos').onclick=planos;
+$('tGo').onclick=()=>{const L=leituraHoje();const p=L.lista.find(([b,c])=>!lido(b,c))||L.pend[0]||L.lista[0];if(p)abreCap(p[0],p[1])};
+$('tChips').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const [x,y]=b.dataset.go.split(':').map(Number);abreCap(x,y)}});
+$('vDay').onclick=()=>{const [b,c,v]=$('vDay').dataset.go.split(':').map(Number);abreCap(b,c,v)};
+$('cont').onclick=()=>abreCap(S.last[0],S.last[1]);
+$('medals').addEventListener('click',e=>{const m=e.target.closest('[data-medal]');if(!m)return;const M=MEDALHAS.find(x=>x[0]===m.dataset.medal);abrir(`<h3>${esc(M[0])}</h3><p>${M[2]()?'Conquistada! Continue a jornada.':'Ainda não conquistada.'}</p><p class="mute">${{'1º capítulo':'Leia seu primeiro capítulo.','7 dias seguidos':'Leia pelo menos um capítulo por dia durante 7 dias.','Pentateuco':'Termine de Gênesis a Deuteronômio.','Evangelhos':'Termine Mateus, Marcos, Lucas e João.','Salmos':'Leia os 150 salmos.','100 capítulos':'Chegue a 100 capítulos lidos.','Novo Testamento':'Termine os 27 livros do Novo Testamento.','30 dias seguidos':'Um mês inteiro sem perder um dia.','Antigo Testamento':'Termine os 39 livros do Antigo Testamento.','A Bíblia inteira':'Os 1.189 capítulos. A jornada completa.'}[M[0]]||''}</p>`)});
+
+/* ===== TRILHA ===== */
+function renderTrilha(){let h='',g0='';LIVROS.forEach((l,i)=>{if(l.g!==g0){if(g0)h+='</div>';g0=l.g;h+=`<div class="sec"><i style="background:${SEC[l.g][1]}"></i>${SEC[l.g][0]}${i===39?' · Novo Testamento':i===0?' · Antigo Testamento':''}</div><div class="trail">`}
+ const f=livroLidos(i+1);h+=`<button class="bk tap ${f===l.c?'full':''}" style="background:${SEC[l.g][1]}" data-livro="${i+1}"><b>${esc(l.n)}</b><small>${esc(l.h)}</small><div><small>${f}/${l.c} cap. · ${min(l.w)} min</small><div class="bar"><i style="width:${f/l.c*100}%"></i></div></div></button>`});$('trail').innerHTML=h+'</div>'}
+$('trail').addEventListener('click',e=>{const b=e.target.closest('[data-livro]');if(b)fichaLivro(+b.dataset.livro)});
+function fichaLivro(b){const l=LIVROS[b-1];abrir(`<div class="mute">${SEC[l.g][0]} · ${b<40?'Antigo':'Novo'} Testamento · livro ${b} de 66</div><h3>${esc(l.n)}</h3><p style="font:700 18px Fraunces,serif;margin:0 0 6px">${esc(l.h)}</p><p>${esc(l.r)}</p><div class="li"><span>Personagens</span><b style="text-align:right">${esc(l.p)}</b></div><div class="li"><span>Capítulos</span><b>${l.c}</b></div><div class="li"><span>Tempo de leitura</span><b>cerca de ${min(l.w)} min</b></div><div class="li"><span>Você já leu</span><b>${livroLidos(b)} de ${l.c}</b></div><h3 style="font-size:17px;margin-top:14px">Escolha o capítulo</h3><div class="cgrid">${Array.from({length:l.c},(_,i)=>`<button class="${lido(b,i+1)?'done':''}" data-cap="${i+1}">${i+1}</button>`).join('')}</div>`);
+ $('modBody').querySelector('.cgrid').onclick=e=>{const x=e.target.closest('[data-cap]');if(x){$('mod').hidden=true;abreCap(b,+x.dataset.cap)}}}
+
+/* ===== LEITOR ===== */
+let cur=[S.last[0],S.last[1]],selV=null;
+Object.entries(VERS).forEach(([id,v])=>{const o=document.createElement('option');o.value=id;o.textContent=v.s+' ('+v.lang.slice(0,2).replace('it','la')+')';o.title=v.n;$('rVer').appendChild(o)});
+function aplicaTema(){const r=$('v-ler');r.classList.toggle('th-sepia',S.tema==='sepia');r.classList.toggle('th-night',S.tema==='noite');document.body.style.background=S.tema==='sepia'?'#f4ecd8':S.tema==='noite'?'#0e0a0c':'';$('cTxt').style.fontSize=S.fonte+'px'}
+async function abreCap(b,c,v){cur=[b,c];selV=v||null;S.last=[b,c];save();tab('ler');await renderCap();if(v){const el=$('cTxt').querySelector(`[data-v="${v}"]`);if(el){el.classList.add('sel1');el.scrollIntoView({block:'center'})}}else window.scrollTo(0,0)}
+async function renderCap(){const [b,c]=cur,l=LIVROS[b-1];aplicaTema();
+ $('rLivro').textContent=nomeCap(b,c)+' ▾';$('rVer').value=S.ver;$('rCmp').setAttribute('aria-pressed',S.cmp);
+ $('cSec').textContent=SEC[l.g][0]+' · '+(b<40?'Antigo':'Novo')+' Testamento';$('cTit').textContent=nomeCap(b,c);$('cInfo').textContent=`Capítulo ${c} de ${l.c} · cerca de ${min(l.wc[c-1])} min`;
+ if(c===1){$('cIntro').hidden=false;$('cIntro').innerHTML=`<div class="mute">Antes de começar</div><div style="font:700 18px Fraunces,serif">${esc(l.h)}</div><p style="margin:6px 0 0">${esc(l.r)}</p><div class="mute" style="margin-top:6px">Personagens: ${esc(l.p)}</div>`}else $('cIntro').hidden=true;
+ $('cTxt').innerHTML='<p class="mute">Carregando…</p>';
+ try{const t=await txt(S.ver,b);const vs=t[c-1]||[];
+  if(S.cmp){const t2=await txt(S.ver2,b);const v2=t2[c-1]||[];const n=Math.max(vs.length,v2.length);let h=`<div class="cmp"><div><h4>${VERS[S.ver].s}</h4></div><div><h4><select class="sel" id="rVer2" style="min-height:34px;font-size:13px">${Object.entries(VERS).map(([id,x])=>`<option value="${id}" ${id===S.ver2?'selected':''}>${x.s}</option>`).join('')}</select></h4></div></div>`;
+   for(let i=0;i<n;i++)h+=`<div class="cmp"><p class="p"><span class="v ${S.favs[b+':'+c+':'+(i+1)]?'fav':''}" data-v="${i+1}"><sup>${i+1}</sup>${esc(vs[i]||'')}</span></p><p class="p"><span class="v"><sup>${i+1}</sup>${esc(v2[i]||'')}</span></p></div>`;$('cTxt').innerHTML=h;$('rVer2').onchange=e=>{S.ver2=e.target.value;save();renderCap()}}
+  else $('cTxt').innerHTML='<p>'+vs.map((x,i)=>`<span class="v ${S.favs[b+':'+c+':'+(i+1)]?'fav':''}" data-v="${i+1}"><sup>${i+1}</sup>${esc(x)}</span>`).join(' ')+'</p>'+(vs.length?'':'<p class="mute">Este capítulo não existe nesta versão.</p>');
+ }catch(e){$('cTxt').innerHTML='<p class="mute">Não consegui carregar o texto. Verifique a internet e toque no capítulo de novo.</p>'}
+ $('cDone').textContent=lido(b,c)?'✓ Capítulo lido · ler o próximo':'Concluir capítulo';$('cDone').classList.toggle('gold',lido(b,c));
+ $('cPrev').disabled=b===1&&c===1;$('cNext').disabled=b===66&&c===l.c;
+ $('cExt').innerHTML=EXT.map(([cd,nm])=>`<a href="https://www.bibliaonline.com.br/${cd}/${encodeURIComponent(l.a)}/${c}" target="_blank" rel="noopener">${nm}</a>`).join('');
+ $('cCred').textContent='Texto: '+VERS[S.ver].cred+(S.cmp?' '+VERS[S.ver2].cred:'');}
+const prox=(b,c,d)=>{c+=d;if(c<1){b--;if(b<1)return null;c=LIVROS[b-1].c}if(c>LIVROS[b-1].c){b++;if(b>66)return null;c=1}return[b,c]};
+$('cPrev').onclick=()=>{const p=prox(cur[0],cur[1],-1);if(p)abreCap(p[0],p[1])};
+$('cNext').onclick=()=>{const p=prox(cur[0],cur[1],1);if(p)abreCap(p[0],p[1])};
+$('cDone').onclick=()=>{const [b,c]=cur;if(!lido(b,c)){S.lidos[k(b,c)]=hoje();S.dias[hoje()]=(S.dias[hoje()]||0)+1;save();const l=LIVROS[b-1];if(livroLidos(b)===l.c)toast('Você terminou '+l.n+'! 🎉');else toast('Capítulo concluído · '+nLidos()+' de '+TOTAL);
+  const novas=MEDALHAS.filter(m=>m[2]());if(novas.length>(S.nMed||0)){S.nMed=novas.length;save();setTimeout(()=>toast('Nova medalha: '+novas[novas.length-1][0]+'!'),1900)}}
+ const p=prox(b,c,1);if(p)abreCap(p[0],p[1]);else renderCap()};
+$('rVer').onchange=e=>{S.ver=e.target.value;if(S.ver2===S.ver)S.ver2=S.ver==='blivre'?'kjv':'blivre';save();renderCap()};
+$('rCmp').onclick=()=>{S.cmp=!S.cmp;save();renderCap()};
+$('rFmenos').onclick=()=>{S.fonte=Math.max(15,S.fonte-1);save();aplicaTema()};$('rFmais').onclick=()=>{S.fonte=Math.min(28,S.fonte+1);save();aplicaTema()};
+$('rTema').onclick=()=>{S.tema=S.tema===''?'sepia':S.tema==='sepia'?'noite':'';save();aplicaTema();toast(S.tema==='sepia'?'Tema sépia':S.tema==='noite'?'Tema noite':'Tema claro')};
+$('rLivro').onclick=()=>{abrir(`<h3>Escolha o livro</h3><div class="cgrid" style="grid-template-columns:repeat(auto-fill,minmax(88px,1fr))">${LIVROS.map((l,i)=>`<button data-b="${i+1}" style="font-size:13px;height:auto;padding:8px 4px;background:${SEC[l.g][1]};color:#fff;border:0">${esc(l.n)}</button>`).join('')}</div>`);$('modBody').querySelector('.cgrid').onclick=e=>{const x=e.target.closest('[data-b]');if(x)fichaLivro(+x.dataset.b)}};
+$('cTxt').addEventListener('click',e=>{const s=e.target.closest('.v[data-v]');if(!s)return;const [b,c]=cur,v=+s.dataset.v,id=b+':'+c+':'+v;const txtv=s.textContent.replace(/^\d+/,'');
+ abrir(`<div class="mute">${esc(nomeCap(b,c))}:${v} · ${VERS[S.ver].s}</div><p style="font:400 19px/1.6 Literata,serif">${esc(txtv)}</p><div class="row"><button class="btn" id="mFav">${S.favs[id]?'Tirar dos meus versículos':'Guardar nos meus versículos'}</button><button class="btn ghost" id="mCopy">Copiar</button></div>`);
+ $('mFav').onclick=()=>{if(S.favs[id])delete S.favs[id];else S.favs[id]={v:S.ver,t:Date.now()};save();$('mod').hidden=true;renderCap();toast(S.favs[id]?'Guardado':'Removido')};
+ $('mCopy').onclick=async()=>{try{await navigator.clipboard.writeText(`"${txtv.trim()}" (${nomeCap(b,c)}:${v}, ${VERS[S.ver].s})`);toast('Copiado')}catch(err){toast('Não deu para copiar')}}});
+let falando=false;
+$('rAudio').onclick=async()=>{try{const sy=window.speechSynthesis;if(!sy){toast('Seu aparelho não lê em voz alta aqui');return}if(falando){sy.cancel();falando=false;$('rAudio').textContent='▶';return}const [b,c]=cur;const t=await txt(S.ver,b);const u=new SpeechSynthesisUtterance(nomeCap(b,c)+'. '+(t[c-1]||[]).join(' '));u.lang=VERS[S.ver].lang;u.rate=.95;u.onend=()=>{falando=false;$('rAudio').textContent='▶'};sy.cancel();sy.speak(u);falando=true;$('rAudio').textContent='■'}catch(e){toast('Não foi possível ouvir agora')}};
+
+/* ===== BUSCA ===== */
+let buscando=0;
+$('sForm').addEventListener('submit',async e=>{e.preventDefault();const q=$('sQ').value.trim();if(q.length<3){toast('Digite pelo menos 3 letras');return}const id=++buscando;const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const nq=norm(q);const res=[];$('sRes').innerHTML='';
+ for(let b=1;b<=66;b++){if(id!==buscando)return;$('sInfo').textContent=`Procurando em ${LIVROS[b-1].n}… (${res.length} encontrados)`;let t;try{t=await txt(S.ver,b)}catch(err){continue}t.forEach((vs,ci)=>vs.forEach((x,vi)=>{if(res.length<300&&norm(x).includes(nq))res.push([b,ci+1,vi+1,x])}))}
+ $('sInfo').textContent=res.length?`${res.length>=300?'Mais de 300':res.length} resultado${res.length>1?'s':''} para "${q}" na ${VERS[S.ver].s}${res.length>=300?' (mostrando os 300 primeiros)':''}`:`Nada encontrado para "${q}" na ${VERS[S.ver].s}.`;
+ const re=new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');
+ $('sRes').innerHTML=res.map(([b,c,v,x])=>`<button data-go="${b}:${c}:${v}"><b>${esc(nomeCap(b,c))}:${v}</b><p>${esc(x).replace(re,'<mark>$1</mark>')}</p></button>`).join('')});
+$('sRes').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const [x,y,z]=b.dataset.go.split(':').map(Number);abreCap(x,y,z)}});
+
+/* ===== FAVORITOS ===== */
+async function renderFavs(){const ids=Object.entries(S.favs).sort((a,b)=>b[1].t-a[1].t);if(!ids.length){$('fRes').innerHTML='<p class="mute">Nenhum versículo guardado ainda. Durante a leitura, toque num versículo e escolha "Guardar".</p>';return}
+ const h=[];for(const [id,f] of ids){const [b,c,v]=id.split(':').map(Number);let x='';try{x=((await txt(f.v,b))[c-1]||[])[v-1]||''}catch(e){}h.push(`<button data-go="${b}:${c}:${v}"><b>${esc(nomeCap(b,c))}:${v} · ${VERS[f.v]?VERS[f.v].s:''}</b><p>${esc(x)}</p></button>`)}$('fRes').innerHTML=h.join('')}
+$('fRes').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const [x,y,z]=b.dataset.go.split(':').map(Number);abreCap(x,y,z)}});
+
+/* ===== ABAS ===== */
+function tab(t){document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));['inicio','jornada','ler','buscar','favs'].forEach(x=>$('v-'+x).hidden=x!==t);if(t!=='ler')document.body.style.background='';
+ if(t==='inicio')renderInicio();if(t==='jornada')renderTrilha();if(t==='favs')renderFavs();if(t==='ler'&&!$('cTit').textContent)renderCap();if(t!=='ler')window.scrollTo(0,0)}
+document.querySelector('nav.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)});
+
+/* ===== NUVEM ===== */
+(async()=>{let db=null,user=null;try{db=await claude.use('db');user=await claude.use('user')}catch(e){}
+ if(!db||!user)return;let uid=null;try{uid=await user.id()}catch(e){}if(!uid)return;
+ ref=db.doc('data/users/'+uid+'/biblia');let primeiro=true;
+ ref.onSnapshot(snap=>{if(snap.metadata.hasPendingWrites)return;const d=snap.exists?snap.data():null;
+  if(primeiro){if(snap.metadata.fromCache)return;primeiro=false;if(!d||!d.lidos){push();return}
+   if((S.upd||0)>(d.upd||0))push();else{S={...S,...JSON.parse(JSON.stringify(d))};local();$('sync').textContent='Progresso salvo neste aparelho.';tab(document.querySelector('nav.tabs [aria-selected=true]').dataset.tab)}return}
+  if(d&&d.lidos&&(d.upd||0)>(S.upd||0)){S={...S,...JSON.parse(JSON.stringify(d))};local();renderInicio()}},()=>{});
+})();
+
+renderInicio();
+}
+</script></body></html>
